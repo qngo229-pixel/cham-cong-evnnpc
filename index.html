@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVNNPC — Đang chuyển sang địa chỉ mới...</title>
+  <meta http-equiv="refresh" content="0; url=https://cham-cong-evnnpc.pages.dev/">
+  <style>
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#07132b;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:24px}
+    .box{max-width:420px;background:#0f2147;border:1px solid rgba(56,189,248,.35);border-radius:16px;padding:28px 22px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+    h1{margin:0 0 10px;font-size:1.15rem;color:#fff}
+    p{margin:0 0 18px;font-size:.9rem;color:#94a3b8;line-height:1.5}
+    a{display:inline-block;padding:12px 22px;border-radius:12px;background:linear-gradient(135deg,#1d4ed8,#0284c7);color:#fff;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>⚡ EVNNPC • Điện lực Thanh Chương</h1>
+    <p>Hệ thống đã chuyển sang máy chủ mới nhanh hơn. Đang tự động chuyển hướng...</p>
+    <a id="go" href="https://cham-cong-evnnpc.pages.dev/">Mở App Chấm Công ngay ➔</a>
+  </div>
+  <script>
+    (async function () {
+      var target = "https://cham-cong-evnnpc.pages.dev/" + (location.search || '') + (location.hash || '');
+      try {
+        if ('serviceWorker' in navigator) {
+          var regs = await navigator.serviceWorker.getRegistrations();
+          for (var i = 0; i < regs.length; i++) await regs[i].unregister();
+        }
+        if ('caches' in window) {
+          var keys = await caches.keys();
+          for (var j = 0; j < keys.length; j++) await caches.delete(keys[j]);
+        }
+      } catch (e) {}
+      location.replace(target);
+    })();
+  </script>
+</body>
+</html>
